@@ -1,15 +1,39 @@
-from machine import Pin
+#====================#
+#==== Verkefni 5 ====#
+#====================#
 
-#=================#
-#==== Example ====#
-#=================#
+import neopixel
+from machine import Pin, PWM
+from time import sleep_ms
+import random
 
-#=======================================#
+
+#====================#
+#==== Stillingar ====#
+
+hatalari = PWM(Pin(15), 200000)
+pin = Pin(8, Pin.OUT)
+num= random.randint(0,15)
+np = neopixel.NeoPixel(pin, 16)
+takki_A = Pin(10, Pin.IN, Pin.PULL_UP)
+takki_B = Pin(11, Pin.IN, Pin.PULL_UP)
+red   =  [ 255, 0, 0]
+blue= [0,0,255]
+off   =  [ 0, 0, 0]
+led = neopixel.NeoPixel(Pin(9, Pin.OUT), 55)
+player1=0
+player2=1
+turn=0
+player_value_1=0
+player_value_2=0
+counter_neg=4
+counter_pos=1
+bombs_neg_list=[]
+bombs_pos_list=[]
+
 #==== Staðsetning reita á led borða ====#
-import neopixel#neo
 
-np_strip = neopixel.NeoPixel(Pin, 12)
-R1 = led[0, 1, 2]  #Staðsetning reit 1 á led borða
+R1 = [led[0], led[1], led[2]]  #Staðsetning reit 1 á led borða
 R2 = led[7]  #Staðsetning reit 2 á led borða
 R3 = led[9]  #Staðsetning reit 3 á led borða
 R4 = led[11]  #Staðsetning reit 4 á led borða
@@ -33,14 +57,10 @@ R21 = led[41] #Staðsetning reit 21 á led borða
 R22 = led[43] #Staðsetning reit 22 á led borða
 R23 = led[45] #Staðsetning reit 23 á led borða
 R24 = led[47] #Staðsetning reit 24 á led borða
-R25 = led[52, 53, 54] #Staðsetning reit 25 á led borða
+R25 = [led[52], led[53], led[54]] #Staðsetning reit 25 á led borða
 
-#==================================================#
+#=====================================================================#
 #==== Reitir fyrir spilara (P) ====#
 
-R-player_value_1 = [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25] #Reitir fyrir P1
-R-player_value_2 = [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25] #Reitir fyrir P2
-
-#================================================================================================================================================#
-#====  ====#
-
+R_P1 = [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25] #Reitir fyrir P1
+R_P2 = [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25] #Reitir fyrir P2
