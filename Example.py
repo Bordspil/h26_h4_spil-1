@@ -1,10 +1,14 @@
+from machine import Pin
+
 #=================#
 #==== Example ====#
 #=================#
 
 #=======================================#
 #==== Staðsetning reita á led borða ====#
+import neopixel#neo
 
+np_strip = neopixel.NeoPixel(Pin, 12)
 R1 = led[0, 1, 2]  #Staðsetning reit 1 á led borða
 R2 = led[7]  #Staðsetning reit 2 á led borða
 R3 = led[9]  #Staðsetning reit 3 á led borða
