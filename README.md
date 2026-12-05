@@ -14,7 +14,11 @@ Róbert Orri Finnson, Jóhann Einar Árnason
 - Spilari 2 er grænn
 - Þegar leikmaður á að gera blikkar liturinn hans
 
-### *Ef maður lendir á gildru:*
+### *Ef maður lendir á gildru*
 - Ef  gildru reitur er rauður á að kasta aftur
 - Ef gildru reitur er gulur á að fara 7 reitir áfram
 - Ef báðir spilarar lenda á sama reit fara þeir báðir á byrjunarreit  
+
+
+### *Athugið*
+- Tölvan færir leikmennina fyrir ykkur
