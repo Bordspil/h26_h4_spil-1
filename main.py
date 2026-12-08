@@ -13,12 +13,12 @@ import random
 #====================#
 #==== Stillingar ====#
 
-hátalari = PWM(Pin(15), freq=4444, duty=0)         # hátalarinn er í pinna 15 og það er slökkt á honum
-np = neopixel.NeoPixel(Pin(8, Pin.OUT), 16)        # rúllettan er í pinna 8 og hún er með 16 ljós
-led = neopixel.NeoPixel(Pin(9, Pin.OUT), 55)       # borðinn er í pinna 9 og hann er með 55 ljós
-takki_A = Pin(10, Pin.IN, Pin.PULL_UP)             # rauði takkinn, hann gerir ljósið rautt og þá fer maður aftur á bak
-takki_B = Pin(11, Pin.IN, Pin.PULL_UP)             # græni takkinn, hann gerir ljósið grænt og þá fer maður áfram
-takki_C = Pin(12, Pin.IN, Pin.PULL_UP)             # blái takkinn, hann stoppar ljósið
+hátalari = PWM(Pin(15), freq=4444, duty=0)         # hátalarinn = pin 15
+np = neopixel.NeoPixel(Pin(8, Pin.OUT), 16)        # rúllettan = pin 8 - 16 ljós
+led = neopixel.NeoPixel(Pin(9, Pin.OUT), 55)       # borðinn = pin 9 - 55 ljós
+takki_A = Pin(10, Pin.IN, Pin.PULL_UP)             # rauði takkinn = pin 10
+takki_B = Pin(11, Pin.IN, Pin.PULL_UP)             # græni takkinn = pin 11
+takki_C = Pin(12, Pin.IN, Pin.PULL_UP)             # blái takkin = pin 12
 
 
 red = [255, 0, 0]             # rauður
@@ -32,17 +32,17 @@ hraði = 30                # hvað ljósið á rúllettunni er lengi á hverju l
 athugun = 3               # hvað það líða margar ms á milli þess sem takkarnir eru skoðaðir
 skref_hraði = 250         # hvað kallinn er lengi á hverjum reit þegar hann labbar
 blikk_hraði = 400         # hvað kallinn blikkar hratt meðan rúllettan snýst
-rúlletta_staða = 0        # hvar ljósið stoppaði síðast, það byrjar þar næst
+rúlletta_staða = 0        # Staðsetning ljósins
 
-player1 = 0                    # P1 er númer 0
-player2 = 1                    # P2 er númer 1
-turn = 0                       # hver á að gera, 0 er P1 og 1 er P2
-stöður = [0, 0]                # hvar P1 og P2 eru, 0 er fyrsti reitur og 24 er síðasti
-litir = [purple, green]        # P1 er fjólublár og P2 er grænn
+player1 = 0                    # P1 = 0
+player2 = 1                    # P2 = 1
+turn = 0                       # hver á að gera   -   0 er P1 og 1 er P2
+stöður = [0, 0]                # staðsetning P1 og P2    -   0 er fyrsti reitur og 24 er síðasti
+litir = [purple, green]        # P1 =fjólublár og P2 = grænn
 ljós_á_enda = [0, 2]           # á fyrsta og síðasta reit er P1 á fyrsta ljósinu og P2 á þriðja
 
-bombs_neg_list = []        # rauðu gildrurnar, þá má maður gera aftur
-bombs_pos_list = []        # gulu gildrurnar, þá fer maður 7 áfram
+bombs_neg_list = []        # rauðu gildrurna
+bombs_pos_list = []        # gulu gildrurnar
 
 
 #==== Staðsetning reita á led borða ====#
@@ -74,6 +74,7 @@ R24 = [47]           # reitur 24 er hér á borðanum
 R25 = [52, 53, 54]   # reitur 25 er hér á borðanum - endirinn
 
 reitir = [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25]  # allir reitirnir í röð
+#         0   1   2   3   4   5   6   7   8   9    10   11   12   13   14   15   16   17   18   19   20   21   22   23   24
 
 
 #======================================================================================================================================================#
@@ -81,13 +82,13 @@ reitir = [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16,
 
 print('P1 á leik')      # P1 byrjar
 
-while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver vinnur
+while True:        # leikurinn byrjar og hættir ekki fyrr en einhver vinnur
 
     if turn == player1:       # ef P1 á að gera
-        annar = player2       # þá er hinn kallinn P2
+        annar = player2       # er hinn kallinn P2
         
-    else:                     # en ef P2 á að gera
-        annar = player1       # þá er hinn kallinn P1
+    else:                     # ef P2 á að gera
+        annar = player1       # er hinn kallinn P1
 
 
     #==== búa til nýjar gildrur ====#
@@ -98,32 +99,32 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
     staða = stöður[turn]       # hvar kallinn sem á að gera er
     bombs_neg_list = []        # henda gömlu rauðu gildrunum
     bombs_pos_list = []        # henda gömlu gulu gildrunum
-    fyrir_aftan = []           # hér koma reitirnir fyrir aftan hann
-    fyrir_framan = []          # hér koma reitirnir fyrir framan hann
+    fyrir_aftan = []           # hér koma reitirnir fyrir aftan kallin
+    fyrir_framan = []          # hér koma reitirnir fyrir framan kallin
     
     for i in range(1, 6):                          # skoða 5 reiti í burtu
         if staða - i >= 0:                         # ef reiturinn fyrir aftan er á borðinu
             fyrir_aftan.append(staða - i)          # þá má setja gildru þar
             
-        if staða + i <= 23:                        # ef reiturinn fyrir framan er ekki endirinn
+        if staða + i <= 23:                        #  ef reiturinn fyrir framan er ekki endirinn
             fyrir_framan.append(staða + i)         # þá má setja gildru þar
 
 
     gildrur = []      # hér koma reitirnir sem fá gildru
-    fjöldi = 4        # við viljum 4 gildrur fyrir aftan
+    fjöldi = 4        # 4 gildrur fyrir aftan
     
-    if len(fyrir_aftan) < 4:             # en ef það eru ekki 4 reitir fyrir aftan
-        fjöldi = len(fyrir_aftan)        # þá bara eins margar og komast
+    if len(fyrir_aftan) < 4:             # það eru ekki 4 reitir fyrir aftan
+        fjöldi = len(fyrir_aftan)        # þá koma eins margar og hægt er
         
-    while len(gildrur) != fjöldi:                                      # gera þetta þangað til það eru komnar nógu margar
+    while len(gildrur) != fjöldi:                                      # gera þetta þangað til það eru komnar nógu margar gildrur
         x = fyrir_aftan[random.randint(0, len(fyrir_aftan) - 1)]       # velja einhvern reit fyrir aftan
         
-        if x not in gildrur:            # ef það er ekki gildra þar nú þegar
-            gildrur.append(x)           # þá setja gildru þar
+        if x not in gildrur:            # ef það er ekki gildra þar
+            gildrur.append(x)           # setja gildru þar
             
     if len(fyrir_framan) > 0:                                          # ef það er einhver reitur fyrir framan
         x = fyrir_framan[random.randint(0, len(fyrir_framan) - 1)]     # velja einhvern reit fyrir framan
-        gildrur.append(x)                                              # og setja gildru þar
+        gildrur.append(x)                                              # setja gildru þar
 
 
     for reitur in gildrur:     # fara í gegnum allar gildrurnar
@@ -131,31 +132,31 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
         if random.randint(0, 1) == 0:         # Random hvort gildran sé gul eða rauð
             bombs_neg_list.append(reitur)     # ef það kemur 0 þá er hún rauð
             
-        else:                                # en ef það kemur 1
-            bombs_pos_list.append(reitur)    # þá er hún gul
+        else:                                # en ef það kemur eithvað annað
+            bombs_pos_list.append(reitur)    # er hún gul
 
 
     #==== Uppfærir borðið ====#
             
-    sýnilegur = True      # kallinn sem á að gera á að sjást
-    led.fill(off)         # slökkva á öllu borðinu fyrst
+    sýnilegur = True      # kallinn sem á að gera séstst
+    led.fill(off)         # slekkur á öllu borðinu 
     
-    for reitur in bombs_neg_list:   # fara í gegnum rauðu gildrurnar
+    for reitur in bombs_neg_list:   # skoðar rauðu gildrurnar
         for i in reitir[reitur]:    # og ljósin á reitnum
-            led[i] = red            # og gera þau rauð
+            led[i] = red            #gera ljósin rauð
             
-    for reitur in bombs_pos_list:     # fara í gegnum gulu gildrurnar
+    for reitur in bombs_pos_list:     # skoðagulu gildrurnar
         for i in reitir[reitur]:      # og ljósin á reitnum
-            led[i] = yellow           # og gera þau gul
+            led[i] = yellow           # gera ljósin gul
             
-    for p in [annar, turn]:                                             # fyrst hinn kallinn og svo sá sem á að gera svo hann sjáist ef þeir eru á sama reit
-        if p != turn or sýnilegur == True:                              # ekki teikna þann sem á að gera ef hann á að vera falinn
+    for p in [annar, turn]:                                             # fyrst eithver kall og svo sá sem á að gera
+        if p != turn or sýnilegur == True:                              # ekki teikna hann sem á að gera ef hann á að vera falinn
             if stöður[p] == 0 or stöður[p] == 24:                       # fyrsti og síðasti reiturinn eru með 3 ljós
-                led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]       # svo hver kall fær sitt ljós
+                led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]       # hver karl fær sitt ljós á fyrsta og síðasta reit
                 
             else:                                   # allir hinir reitirnir
                 for i in reitir[stöður[p]]:         # fara í gegnum ljósin á reitnum
-                    led[i] = litir[p]               # og lita þau í litnum hans
+                    led[i] = litir[p]               # lita ljósin í litnum hans
                     
     led.write()      # senda litina á borðið
 
@@ -208,29 +209,29 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
                     sýnilegur = False      # þá fela hann
                     
                 else:                      # ef hann sést ekki
-                    sýnilegur = True        # þá sýna hann aftur
+                    sýnilegur = True       # þá sýna hann aftur
 
 
                 #==== Uppfærir borðið ====#
                     
-                led.fill(off)                      # slökkva á öllu borðinu fyrst
+                led.fill(off)                      # slekkur á öllu borðinu
                 
-                for reitur in bombs_neg_list:      # fara í gegnum rauðu gildrurnar
+                for reitur in bombs_neg_list:      # skoðar rauðu gildrurnar
                     for i in reitir[reitur]:       # og ljósin á reitnum
-                        led[i] = red               # og gera þau rauð
+                        led[i] = red               # gera ljósin rauð
                         
-                for reitur in bombs_pos_list:      # fara í gegnum gulu gildrurnar
+                for reitur in bombs_pos_list:      # skoðar gulu gildrurnar
                     for i in reitir[reitur]:       # og ljósin á reitnum
-                        led[i] = yellow            # og gera þau gul
+                        led[i] = yellow            # gera ljósin gul
                         
-                for p in [annar, turn]:                                            # fyrst hinn kallinn og svo sá sem á að gera
-                    if p != turn or sýnilegur == True:                             # ekki teikna þann sem á að gera ef hann á að vera falinn
+                for p in [annar, turn]:                                            # fyrst einhver kall og svo sá sem á að gera
+                    if p != turn or sýnilegur == True:                             # ekki teikna hann sem á að gera ef hann á að vera falinn
                         if stöður[p] == 0 or stöður[p] == 24:                      # fyrsti og síðasti reiturinn eru með 3 ljós
-                            led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]      # svo hver kall fær sitt ljós
+                            led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]      # hver karl fær sitt ljós á fyrsta og síðasta reit
                             
                         else:                                 # allir hinir reitirnir
                             for i in reitir[stöður[p]]:       # fara í gegnum ljósin á reitnum
-                                led[i] = litir[p]             # og lita þau í litnum hans
+                                led[i] = litir[p]             # lita ljósin í litnum hans
                                 
                 led.write()      # senda litina á borðið
                 
@@ -241,27 +242,29 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
                 spin = spin - 16    # þá byrjar það aftur á 0
 
 
-    #==== uppfærir borðið svo kallinn hætti að blikka ====#
+    #==== Uppfærir borðið ====#
+
+    # svo kallinn hætti að blikka
                 
-    sýnilegur = True    # kallinn sem á að gera á að sjást
-    led.fill(off)       # slökkva á öllu borðinu fyrst
+    sýnilegur = True    # kallinn sem á að gera sést
+    led.fill(off)       # slekkur á öllu borðinu
     
-    for reitur in bombs_neg_list:     # fara í gegnum rauðu gildrurnar
+    for reitur in bombs_neg_list:     # skoðar rauðu gildrurnar
         for i in reitir[reitur]:      # og ljósin á reitnum
-            led[i] = red              # og gera þau rauð
+            led[i] = red              # gera ljósin rauð
             
-    for reitur in bombs_pos_list:      # fara í gegnum gulu gildrurnar
+    for reitur in bombs_pos_list:      # skoðar gulu gildrurnar
         for i in reitir[reitur]:       # og ljósin á reitnum
-            led[i] = yellow            # og gera þau gul
+            led[i] = yellow            # gera ljósin gul
             
-    for p in [annar, turn]:                                         # fyrst hinn kallinn og svo sá sem á að gera
-        if p != turn or sýnilegur == True:                          # ekki teikna þann sem á að gera ef hann á að vera falinn
+    for p in [annar, turn]:                                         # fyrst einhver kall og svo sá sem á að gera
+        if p != turn or sýnilegur == True:                          # ekki teikna hann sem á að gera ef hann á að vera falinn
             if stöður[p] == 0 or stöður[p] == 24:                   # fyrsti og síðasti reiturinn eru með 3 ljós
-                led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # svo hver kall fær sitt ljós
+                led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # hver karl fær sitt ljós á fyrsta og síðasta reit
                 
             else:                                  # allir hinir reitirnir
                 for i in reitir[stöður[p]]:        # fara í gegnum ljósin á reitnum
-                    led[i] = litir[p]              # og lita þau í litnum hans
+                    led[i] = litir[p]              # lita ljósin í litnum hans
     led.write()                                    # senda litina á borðið
 
 
@@ -272,7 +275,10 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
     hátalari.duty(0)           # slökkva á honum
 
 
-    #==== hvað fer maður marga reiti ====# hryngurinn er skiptur í 5 hluta, byrja á ljósi 0, 3, 6, 10 og 13
+    #==== hvað fer maður marga reiti ====#
+
+    # hryngurinn er skiptur í 5 hluta sem byrja á ljósi 0, 3, 6, 10 og 13
+    # ef ljósið er rautt fer maður aftur á bak
 
     if spin >= 13:          # ljós 13, 14 og 15
         space = 5           # þá fer maður 5
@@ -290,6 +296,10 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
 
     #==== kallinn færir sig ====#
 
+    # ef hann fer lengra aftur en byrjunin þá skoppar hann aftur áfram
+    # ef hann fer lengra en endirinn þá stoppar hann á endanum
+    # ef hann lendir á gulri gildru fer hann 7 reiti áfram
+
     mark = stöður[turn] + space   # hingað á kallinn að fara
 
     if mark < 0:                  # ef hann fer lengra aftur en byrjunin
@@ -304,25 +314,25 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
                 stöður[leikmaður] = stöður[leikmaður] - 1   # þá fer hann einn aftur á bak
 
             #==== Uppfærir borðið ====#
-            sýnilegur = True                       # kallinn sem á að gera á að sjást
-            led.fill(off)                          # slökkva á öllu borðinu fyrst
+            sýnilegur = True                       # kallinn sem á að gera sést
+            led.fill(off)                          # slekkur á öllu borðinu
             
-            for reitur in bombs_neg_list:          # fara í gegnum rauðu gildrurnar
+            for reitur in bombs_neg_list:          # skoðar rauðu gildrurnar
                 for i in reitir[reitur]:           # og ljósin á reitnum
-                    led[i] = red                   # og gera þau rauð
+                    led[i] = red                   # gera ljósin rauð
                     
-            for reitur in bombs_pos_list:          # fara í gegnum gulu gildrurnar
+            for reitur in bombs_pos_list:          # skoðar gulu gildrurnar
                 for i in reitir[reitur]:           # og ljósin á reitnum
-                    led[i] = yellow                # og gera þau gul
+                    led[i] = yellow                # gera ljósin gul
                     
-            for p in [annar, turn]:                                         # fyrst hinn kallinn og svo sá sem á að gera
-                if p != turn or sýnilegur == True:                          # ekki teikna þann sem á að gera ef hann á að vera falinn
+            for p in [annar, turn]:                                         # fyrst einhver kall og svo sá sem á að gera
+                if p != turn or sýnilegur == True:                          # ekki teikna hann sem á að gera ef hann á að vera falinn
                     if stöður[p] == 0 or stöður[p] == 24:                   # fyrsti og síðasti reiturinn eru með 3 ljós
-                        led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # svo hver kall fær sitt ljós
+                        led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # hver karl fær sitt ljós á fyrsta og síðasta reit
                         
                     else:                              # allir hinir reitirnir
                         for i in reitir[stöður[p]]:    # fara í gegnum ljósin á reitnum
-                            led[i] = litir[p]          # og lita þau í litnum hans
+                            led[i] = litir[p]          # lita ljósin í litnum hans
                             
             led.write()              # senda litina á borðið
             sleep_ms(skref_hraði)    # bíða smá svo maður sjái hann labba
@@ -347,25 +357,25 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
 
         #==== Uppfærir borðið ====#
             
-        sýnilegur = True       # kallinn sem á að gera á að sjást
-        led.fill(off)          # slökkva á öllu borðinu fyrst
+        sýnilegur = True       # kallinn sem á að gera sést
+        led.fill(off)          # slekkur á öllu borðinu
         
-        for reitur in bombs_neg_list:     # fara í gegnum rauðu gildrurnar
+        for reitur in bombs_neg_list:     # skoðar rauðu gildrurnar
             for i in reitir[reitur]:      # og ljósin á reitnum
-                led[i] = red              # og gera þau rauð
+                led[i] = red              # gera ljósin rauð
                 
-        for reitur in bombs_pos_list:    # fara í gegnum gulu gildrurnar
+        for reitur in bombs_pos_list:    # skoðar gulu gildrurnar
             for i in reitir[reitur]:     # og ljósin á reitnum
-                led[i] = yellow          # og gera þau gul
+                led[i] = yellow          # gera ljósin gul
                 
-        for p in [annar, turn]:                                         # fyrst hinn kallinn og svo sá sem á að gera
-            if p != turn or sýnilegur == True:                          # ekki teikna þann sem á að gera ef hann á að vera falinn
+        for p in [annar, turn]:                                         # fyrst einhver kall og svo sá sem á að gera
+            if p != turn or sýnilegur == True:                          # ekki teikna hann sem á að gera ef hann á að vera falinn
                 if stöður[p] == 0 or stöður[p] == 24:                   # fyrsti og síðasti reiturinn eru með 3 ljós
-                    led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # svo hver kall fær sitt ljós
+                    led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # hver karl fær sitt ljós á fyrsta og síðasta reit
                     
                 else:                              # allir hinir reitirnir
                     for i in reitir[stöður[p]]:    # fara í gegnum ljósin á reitnum
-                        led[i] = litir[p]          # og lita þau í litnum hans
+                        led[i] = litir[p]          # lita ljósin í litnum hans
                         
         led.write()              # senda litina á borðið
         sleep_ms(skref_hraði)    # bíða smá svo maður sjái hann labba
@@ -396,25 +406,25 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
 
             #==== Uppfærir borðið ====#
                 
-            sýnilegur = True                       # kallinn sem á að gera á að sjást
-            led.fill(off)                          # slökkva á öllu borðinu fyrst
+            sýnilegur = True                       # kallinn sem á að gera sést
+            led.fill(off)                          # slekkur á öllu borðinu
             
-            for reitur in bombs_neg_list:          # fara í gegnum rauðu gildrurnar
+            for reitur in bombs_neg_list:          # skoðar rauðu gildrurnar
                 for i in reitir[reitur]:           # og ljósin á reitnum
-                    led[i] = red                   # og gera þau rauð
+                    led[i] = red                   # gera ljósin rauð
                     
-            for reitur in bombs_pos_list:          # fara í gegnum gulu gildrurnar
+            for reitur in bombs_pos_list:          # skoðar gulu gildrurnar
                 for i in reitir[reitur]:           # og ljósin á reitnum
-                    led[i] = yellow                # og gera þau gul
+                    led[i] = yellow                # gera ljósin gul
                     
-            for p in [annar, turn]:                                         # fyrst hinn kallinn og svo sá sem á að gera
-                if p != turn or sýnilegur == True:                          # ekki teikna þann sem á að gera ef hann á að vera falinn
+            for p in [annar, turn]:                                         # fyrst einhver kall og svo sá sem á að gera
+                if p != turn or sýnilegur == True:                          # ekki teikna hann sem á að gera ef hann á að vera falinn
                     if stöður[p] == 0 or stöður[p] == 24:                   # fyrsti og síðasti reiturinn eru með 3 ljós
-                        led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # svo hver kall fær sitt ljós
+                        led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # hver karl fær sitt ljós á fyrsta og síðasta reit
                         
                     else:                               # allir hinir reitirnir
                         for i in reitir[stöður[p]]:     # fara í gegnum ljósin á reitnum
-                            led[i] = litir[p]           # og lita þau í litnum hans
+                            led[i] = litir[p]           # lita ljósin í litnum hans
                             
             led.write()               # senda litina á borðið
             sleep_ms(skref_hraði)     # bíða smá svo maður sjái hann labba
@@ -424,12 +434,16 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
 
     #==== vann einhver ====#
 
+    # sá sem lendir á síðasta reitnum tapar og hinn vinnur
+
     if staða == 24:            # ef kallinn er kominn á endann
         sigurvegari = annar    # þá vinnur hinn kallinn
-        break                   # og leikurinn er búinn
+        break                  # og leikurinn er búinn
 
 
     #==== eru báðir á sama reit ====#
+
+    # ef báðir lenda á sama reit fara þeir báðir aftur á byrjunarreitinn
 
     if stöður[0] == stöður[1] and stöður[0] != 0:          # ef báðir eru á sama reit og það er ekki byrjunin
         print('Báðir á sama reit! Báðir á byrjunarreit')   # segja að báðir fari á byrjunina
@@ -451,25 +465,25 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
 
 
             #==== Uppfærir borðið ====#
-            sýnilegur = True                       # kallinn sem á að gera á að sjást
-            led.fill(off)                          # slökkva á öllu borðinu fyrst
+            sýnilegur = True                       # kallinn sem á að gera sést
+            led.fill(off)                          # slekkur á öllu borðinu
             
-            for reitur in bombs_neg_list:          # fara í gegnum rauðu gildrurnar
+            for reitur in bombs_neg_list:          # skoðar rauðu gildrurnar
                 for i in reitir[reitur]:           # og ljósin á reitnum
-                    led[i] = red                   # og gera þau rauð
+                    led[i] = red                   # gera ljósin rauð
                     
-            for reitur in bombs_pos_list:          # fara í gegnum gulu gildrurnar
+            for reitur in bombs_pos_list:          # skoðar gulu gildrurnar
                 for i in reitir[reitur]:           # og ljósin á reitnum
-                    led[i] = yellow                # og gera þau gul
+                    led[i] = yellow                # gera ljósin gul
                     
-            for p in [annar, turn]:                                         # fyrst hinn kallinn og svo sá sem á að gera
-                if p != turn or sýnilegur == True:                          # ekki teikna þann sem á að gera ef hann á að vera falinn
+            for p in [annar, turn]:                                         # fyrst einhver kall og svo sá sem á að gera
+                if p != turn or sýnilegur == True:                          # ekki teikna hann sem á að gera ef hann á að vera falinn
                     if stöður[p] == 0 or stöður[p] == 24:                   # fyrsti og síðasti reiturinn eru með 3 ljós
-                        led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # svo hver kall fær sitt ljós
+                        led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # hver karl fær sitt ljós á fyrsta og síðasta reit
                         
                     else:                               # allir hinir reitirnir
                         for i in reitir[stöður[p]]:     # fara í gegnum ljósin á reitnum
-                            led[i] = litir[p]           # og lita þau í litnum hans
+                            led[i] = litir[p]           # lita ljósin í litnum hans
                             
             led.write()                # senda litina á borðið
             sleep_ms(skref_hraði)      # bíða smá svo maður sjái hann labba
@@ -487,25 +501,25 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
 
             #==== Uppfærir borðið ====#
                 
-            sýnilegur = True             # kallinn sem á að gera á að sjást
-            led.fill(off)                # slökkva á öllu borðinu fyrst
+            sýnilegur = True             # kallinn sem á að gera sést
+            led.fill(off)                # slekkur á öllu borðinu
             
-            for reitur in bombs_neg_list:          # fara í gegnum rauðu gildrurnar
+            for reitur in bombs_neg_list:          # skoðar rauðu gildrurnar
                 for i in reitir[reitur]:           # og ljósin á reitnum
-                    led[i] = red                   # og gera þau rauð
+                    led[i] = red                   # gera ljósin rauð
                     
-            for reitur in bombs_pos_list:          # fara í gegnum gulu gildrurnar
+            for reitur in bombs_pos_list:          # skoðar gulu gildrurnar
                 for i in reitir[reitur]:           # og ljósin á reitnum
-                    led[i] = yellow                # og gera þau gul
+                    led[i] = yellow                # gera ljósin gul
                     
-            for p in [annar, turn]:                                         # fyrst hinn kallinn og svo sá sem á að gera
-                if p != turn or sýnilegur == True:                          # ekki teikna þann sem á að gera ef hann á að vera falinn
+            for p in [annar, turn]:                                         # fyrst einhver kall og svo sá sem á að gera
+                if p != turn or sýnilegur == True:                          # ekki teikna hann sem á að gera ef hann á að vera falinn
                     if stöður[p] == 0 or stöður[p] == 24:                   # fyrsti og síðasti reiturinn eru með 3 ljós
-                        led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # svo hver kall fær sitt ljós
+                        led[reitir[stöður[p]][ljós_á_enda[p]]] = litir[p]   # hver karl fær sitt ljós á fyrsta og síðasta reit
                         
                     else:                             # allir hinir reitirnir
                         for i in reitir[stöður[p]]:   # fara í gegnum ljósin á reitnum
-                            led[i] = litir[p]         # og lita þau í litnum hans
+                            led[i] = litir[p]         # lita ljósin í litnum hans
                             
             led.write()    # senda litina á borðið
 
@@ -514,7 +528,9 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
         staða = 0     # nú er kallinn á byrjunarreitnum
 
 
-       #==== hver á að gera næst ====#
+    #==== hver á að gera næst ====#
+
+    # ef kallinn lendir á rauðri gildru má hann gera aftur
 
     if staða in bombs_neg_list:                # ef kallinn lenti á rauðri gildru
         print('Rauð gildra! Kastaðu aftur')    # þá má hann gera aftur
@@ -539,8 +555,8 @@ while True:        # hér byrjar leikurinn og hann hættir ekki fyrr en einhver 
 if sigurvegari == player1:       # ef P1 vann
     print('P1 vann!')            # segja að P1 hafi unnið
     
-else:                        # ef P2 vann
-    print('P2 vann!')        # segja að P2 hafi unnið
+else:                            # ef P2 vann
+    print('P2 vann!')            # segja að P2 hafi unnið
 
 
 #==== sigurlag ====#
