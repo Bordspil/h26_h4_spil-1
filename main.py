@@ -15,7 +15,7 @@ import random
 
 hátalari = PWM(Pin(15), freq=4444, duty=0)         # hátalarinn = pin 15
 np = neopixel.NeoPixel(Pin(8, Pin.OUT), 16)        # rúllettan = pin 8 - 16 ljós
-led = neopixel.NeoPixel(Pin(9, Pin.OUT), 55)       # borðinn = pin 9 - 55 ljós
+led = neopixel.NeoPixel(Pin(9, Pin.OUT), 57)       # borðinn = pin 9 - 55 ljós
 takki_A = Pin(10, Pin.IN, Pin.PULL_UP)             # rauði takkinn = pin 10
 takki_B = Pin(11, Pin.IN, Pin.PULL_UP)             # græni takkinn = pin 11
 takki_C = Pin(12, Pin.IN, Pin.PULL_UP)             # blái takkin = pin 12
