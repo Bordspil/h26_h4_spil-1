@@ -280,18 +280,18 @@ while True:        # leikurinn byrjar og hættir ekki fyrr en einhver vinnur
     # hryngurinn er skiptur í 5 hluta sem byrja á ljósi 0, 3, 6, 10 og 13
     # ef ljósið er rautt fer maður aftur á bak
 
-    if spin == 7 or spin == 8 or spin == 9:          # ljós 7, 8 og 9
-        space = 1           # þá fer maður 1
-    elif spin == 10 or spin == 11 or spin == 12:        # ljós 10, 11 og 12
-        space = 2           # þá fer maður 2
+    if spin == 7 or spin == 8 or spin == 9:                           # ljós 7, 8 og 9
+        space = 1                                                     # þá fer maður 1
+    elif spin == 10 or spin == 11 or spin == 12:                      # ljós 10, 11 og 12
+        space = 2                                                     # þá fer maður 2
     elif spin == 0 or spin == 15 or spin == 14 or spin == 13:         # ljós 0, 15, 14 og 13
-        space = 3           # þá fer maður 3
-    elif spin == 1 or spin == 2 or spin == 3:         # ljós 1, 2 og 3
-        space = 4           # þá fer maður 4
-    else:                   # ljós 0, 1 og 2
-        space = 5           # þá fe r maður 5
-    if litur == red:        # ef ljósið var rautt
-        space = -space      # þá fer maður aftur á bak
+        space = 3                                                     # þá fer maður 3
+    elif spin == 1 or spin == 2 or spin == 3:                         # ljós 1, 2 og 3
+        space = 4                                                     # þá fer maður 4
+    else:                                                             # ljós 0, 1 og 2
+        space = 5                                                     # þá fe r maður 5
+    if litur == red:                                                  # ef ljósið var rautt
+        space = -space                                                # þá fer maður aftur á bak
 
 
     #==== kallinn færir sig ====#
