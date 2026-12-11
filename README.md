@@ -22,3 +22,13 @@ Róbert Orri Finnson, Jóhann Einar Árnason
 
 ### *Athugið*
 - Tölvan færir leikmennina fyrir ykkur
+  
+
+Kóði spilsins: main.py
+---
+
+## Myndefni
+
+
+
+
