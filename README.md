@@ -24,7 +24,8 @@ Róbert Orri Finnson, Jóhann Einar Árnason
 - Tölvan færir leikmennina fyrir ykkur
   
 
-Kóði spilsins: main.py
+#### Kóði spilsins: [main.py](main.py)
+
 ---
 
 ## Myndefni
