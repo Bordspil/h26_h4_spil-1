@@ -30,6 +30,6 @@ Róbert Orri Finnson, Jóhann Einar Árnason
 
 ## Myndefni
 
-![AukaMynd](MyndAuka.jpg)
+![AukaMynd](MyndAuka.jpg) ![Myndband](lv_0_20261211200744.mp4)
 
 
