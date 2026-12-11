@@ -55,23 +55,23 @@ R5 = [12]            # reitur 5 er hér á borðanum
 R6 = [14]            # reitur 6 er hér á borðanum
 R7 = [16]            # reitur 7 er hér á borðanum
 R8 = [18]            # reitur 8 er hér á borðanum
-R9 = [19]            # reitur 9 er hér á borðanum
-R10 = [21]           # reitur 10 er hér á borðanum
-R11 = [22]           # reitur 11 er hér á borðanum
-R12 = [24]           # reitur 12 er hér á borðanum
-R13 = [26]           # reitur 13 er hér á borðanum
-R14 = [28]           # reitur 14 er hér á borðanum
-R15 = [30]           # reitur 15 er hér á borðanum
-R16 = [31]           # reitur 16 er hér á borðanum
-R17 = [33]           # reitur 17 er hér á borðanum
-R18 = [35]           # reitur 18 er hér á borðanum
-R19 = [37]           # reitur 19 er hér á borðanum
-R20 = [39]           # reitur 20 er hér á borðanum
-R21 = [41]           # reitur 21 er hér á borðanum
-R22 = [43]           # reitur 22 er hér á borðanum
-R23 = [45]           # reitur 23 er hér á borðanum
-R24 = [47]           # reitur 24 er hér á borðanum
-R25 = [52, 53, 54]   # reitur 25 er hér á borðanum - endirinn
+R9 = [20]            # reitur 9 er hér á borðanum
+R10 = [22]           # reitur 10 er hér á borðanum
+R11 = [23]           # reitur 11 er hér á borðanum
+R12 = [26]           # reitur 12 er hér á borðanum
+R13 = [28]           # reitur 13 er hér á borðanum
+R14 = [30]           # reitur 14 er hér á borðanum
+R15 = [32]           # reitur 15 er hér á borðanum
+R16 = [33]           # reitur 16 er hér á borðanum
+R17 = [35]           # reitur 17 er hér á borðanum
+R18 = [37]           # reitur 18 er hér á borðanum
+R19 = [39]           # reitur 19 er hér á borðanum
+R20 = [41]           # reitur 20 er hér á borðanum
+R21 = [43]           # reitur 21 er hér á borðanum
+R22 = [45]           # reitur 22 er hér á borðanum
+R23 = [47]           # reitur 23 er hér á borðanum
+R24 = [49]           # reitur 24 er hér á borðanum
+R25 = [54, 55, 56]   # reitur 25 er hér á borðanum - endirinn
 
 reitir = [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25]  # allir reitirnir í röð
 #         0   1   2   3   4   5   6   7   8   9    10   11   12   13   14   15   16   17   18   19   20   21   22   23   24
@@ -280,16 +280,16 @@ while True:        # leikurinn byrjar og hættir ekki fyrr en einhver vinnur
     # hryngurinn er skiptur í 5 hluta sem byrja á ljósi 0, 3, 6, 10 og 13
     # ef ljósið er rautt fer maður aftur á bak
 
-    if spin >= 13:          # ljós 13, 14 og 15
-        space = 5           # þá fer maður 5
-    elif spin >= 10:        # ljós 10, 11 og 12
-        space = 4           # þá fer maður 4
-    elif spin >= 6:         # ljós 6, 7, 8 og 9
-        space = 3           # þá fer maður 3
-    elif spin >= 3:         # ljós 3, 4 og 5
-        space = 2           # þá fer maður 2
-    else:                   # ljós 0, 1 og 2
+    if spin == 7 or spin == 8 or spin == 9:          # ljós 7, 8 og 9
         space = 1           # þá fer maður 1
+    elif spin == 10 or spin == 11 or spin == 12:        # ljós 10, 11 og 12
+        space = 2           # þá fer maður 2
+    elif spin == 0 or spin == 15 or spin == 14 or spin == 13:         # ljós 0, 15, 14 og 13
+        space = 3           # þá fer maður 3
+    elif spin == 1 or spin == 2 or spin == 3:         # ljós 1, 2 og 3
+        space = 4           # þá fer maður 4
+    else:                   # ljós 0, 1 og 2
+        space = 5           # þá fe r maður 5
     if litur == red:        # ef ljósið var rautt
         space = -space      # þá fer maður aftur á bak
 
@@ -591,3 +591,9 @@ led.fill(litir[sigurvegari])     # í lokin er allt borðið í lit sigurvegaran
 led.write()                      # senda litina á borðið
 np.fill(litir[sigurvegari])      # og öll rúllettan líka
 np.write()                       # senda litina á rúllettuna
+
+
+
+
+
+
