@@ -30,6 +30,6 @@ Róbert Orri Finnson, Jóhann Einar Árnason
 
 ## Myndefni
 
-![AukaMynd](MyndAuka.jpg) ![Mynd af bakhlið]() ![Myndband](lv_0_20261211200744.mp4)
+![AukaMynd](MyndAuka.jpg) ![Mynd af framhlið]() ![Mynd af bakhlið]() ![Myndband](lv_0_20261211200744.mp4)
 
-
+Við gleymdum að taka myndir af spilinu sjálfu.
